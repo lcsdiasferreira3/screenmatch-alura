@@ -1,29 +1,29 @@
-public class Filme {
-    String nome;
-    int anoDelancamento;
-    boolean incluidoNoPlano;
-    private double somaDasAvaliacoes;
-    private int totalDeAvaliacoes;
-    int duracaoEmMinutos;
+package br.com.alura.screenmatch.modelos;
 
+import br.com.alura.screenmatch.calculos.Classificavel;
 
-    int getTotalDeAvaliacoes(){
-        return totalDeAvaliacoes;
+public class Filme extends Titulo implements Classificavel {
+private String diretor;
+
+    public Filme(String nome, int anoDeLancamento) { //contrutor
+        super(nome, anoDeLancamento);
     }
 
-    void exibaFichaTecnica(){
-        System.out.println("Nome do filme" + nome);
-        System.out.println("Ano do lançamento" + anoDelancamento);
-
+    public String getDiretor() {
+        return diretor;
     }
 
-    void avalia(double nota){
-        somaDasAvaliacoes += nota;
-        totalDeAvaliacoes ++;
-
+    public void setDiretor(String diretor) {
+        this.diretor = diretor;
     }
 
-    double pegaMedia(){
-        return somaDasAvaliacoes / totalDeAvaliacoes;
+    @Override
+    public int getClassificacao() { // Veio do implements
+        return (int) pegaMedia() / 2;
+    }
+
+    @Override
+    public String toString() { //Sobrescrevendo o método do prorpio java toString
+        return "Filme: " + this.getNome() + " (" + this.getAnoDelancamento() + ")";
     }
 }
