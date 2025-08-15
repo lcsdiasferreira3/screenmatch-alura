@@ -1,5 +1,8 @@
 package br.com.alura.screenmatch.modelos;
 
+import br.com.alura.screenmatch.excecao.ErroDeConversaoDeAnoException;
+import com.google.gson.annotations.SerializedName;
+
 public class Titulo implements Comparable<Titulo> { //comparable, realiza a comparação e o metodo é reescrito lá em baixo
     private String nome;
     private int anoDelancamento;
@@ -11,6 +14,17 @@ public class Titulo implements Comparable<Titulo> { //comparable, realiza a comp
     public Titulo(String nome, int anoDelancamento) { //Contrutor
         this.nome = nome;
         this.anoDelancamento = anoDelancamento;
+    }
+
+    public Titulo(TituloOmdb meuTituloOmdb) {
+        this.nome = meuTituloOmdb.title();
+
+        if(meuTituloOmdb.year().length() > 4) {
+            throw new ErroDeConversaoDeAnoException("Não consegui converter o ano " + //Lançando a nossa própia exception
+                    "porque tem mais de 04 caracteres.");
+        }
+        this.anoDelancamento = Integer.valueOf(meuTituloOmdb.year());
+        this.duracaoEmMinutos = Integer.valueOf(meuTituloOmdb.runtime().substring(0,2)); //Tranformando em inteiro e pegando somente os 2 primeiros caracteres com o substring
     }
 
     public int getTotalDeAvaliacoes(){
@@ -68,5 +82,12 @@ public class Titulo implements Comparable<Titulo> { //comparable, realiza a comp
     @Override
     public int compareTo(Titulo outroTitulo) {
         return this.getNome().compareTo(outroTitulo.getNome()); //comparando o nome do filme para o collections.sort ordene
+    }
+
+    @Override
+    public String toString() {
+        return "Titulo:" +
+                "(nome = '" + nome + '\'' +
+                ", anoDelancamento = " + anoDelancamento + "," + "Duração" + duracaoEmMinutos + ")";
     }
 }
